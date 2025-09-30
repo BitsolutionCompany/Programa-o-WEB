@@ -1,0 +1,40 @@
+<html>
+    <head>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    </head>
+
+    <body>
+        <form>
+            <input type="text" id="txtBusca" placeholder="Buscar filme..." />
+            <button type="submit" id="btnBusca">Buscar</button>
+            <br><br>
+            <div id="conteudo"></div>
+        </form>
+
+        <script>
+            $(document).ready(function() {
+
+                $.ajax(
+                    {
+                        method: "GET",
+                        url: "https://www.omdbapi.com/?apikey=e06f9ec0&s=marvel&type=series",
+                        success: function(data) {
+
+                        var conteudo = document.getElementById('conteudo');
+                        data.Search.forEach(element => {
+                            
+                            conteudo.innerHTML += "<img width='200' height='200' src='"+element.Poster+"' />";
+
+                        });
+
+                        },
+                        error: function(err) {
+                        console.error(err);
+                        } 
+                    }
+                );
+
+            });
+        </script>
+    </body>
+</html>

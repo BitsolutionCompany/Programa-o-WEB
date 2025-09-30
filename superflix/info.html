@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+
+        $(document).ready(function(){
+            const url = "https://www.omdbapi.com/?apikey=e06f9ec0&i=" + id;
+            const titlePage = document.getElementsByTagName("title");
+            $.ajax({
+                url: url,
+                method: 'GET',
+                success: function(data){
+                    console.log(data);
+                    titlePage[0].innerText = data.Title + " - SuperFlix";
+                }
+            })
+        })
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

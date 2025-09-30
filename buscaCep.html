@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar Cidade</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="js/events.js"></script>
+</head>
+<body>
+    <form action="" method="get">
+        <label for="cep">CEP:</label>
+        <input type="text" id="cep" name="cep" maxlength="9" placeholder="00000-000" required>
+        <label for="city">Cidade: </label>
+        <input type="text" id="city" name="city" readonly>
+        // adicionar demais campos
+        <div id="msg"></div>
+    </form>
+</body>
+</html>

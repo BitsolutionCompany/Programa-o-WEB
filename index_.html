@@ -1,0 +1,149 @@
+<html>
+    <head>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    </head>
+
+    <body>
+        <div id="box">
+            <input id="number1" type="text" readonly />
+            <input id="number2" type="text" readonly />
+            <input id="number3" type="text" readonly />
+        </div>
+
+        </br>
+        <input onclick="pressButton()" type="button" value="Press" id="btnPress"/>
+
+        <style>
+            #box {
+                border: 1px solid black;
+                box-shadow: 2px 2px 2px black;
+                padding: 20px;
+                display: flex;
+                flex: 1;
+                justify-content: center;
+            }
+
+            input[type=text] {
+                width: 100px;
+                height: 100px;
+                border: 1px solid red;
+                margin: 10px;
+                font-size: 25px;
+                text-align: center;
+            }
+
+            input[type=button] {
+                width: 160px;
+                height: 30px;
+                background-color: red;
+                color: white;
+                margin-top: 20px;
+            }
+
+            input[type=text]:hover {
+                box-shadow: 2px 2px 2px black;
+                border-radius: 5px;
+                border: 1px solid black;
+            }
+        </style>
+
+        <script type="text/javascript">
+            $(document).ready(function () {
+                var num1 = $("#number1");
+                var num2 = $("#number2");
+                var num3 = $("#number3");
+                var cont = 1;
+                $("#btnpress").dblclick(function () {
+                    var randNum = parseInt(Mathj.random() * 10);
+                    var enable = true;
+
+                    setInterval(() => {
+                        if(!enable){
+                            return
+                        }
+                        if(cont === 1){
+                            num1.val(parseInt(Math.random() * 10));
+                        }
+                        if(count === 2){
+                            num2.val(parseInt(Math.random() * 10));
+                        }
+                        if(count === 3){
+                            num3.val(parseInt(Math.random() * 10));
+                        }
+                    }, 50);
+                    setTimeout(() => {
+                    if (cont  === 1) {
+                        num1.value = randomNumber;
+                    }
+                    if (cont === 2) {
+                        num2.value = randomNumber;
+                    }
+                    if (cont === 3) {
+                        num3.value = randomNumber;
+
+                        // verificar se os tres numeros sao iguais
+            
+                        
+                        // resetar o contador
+
+                        // lancar uma mensagem informando se o usuario venceu ou perdeu
+                    }
+                    cont += 1;
+                    enable = false;
+                }, 2000);
+
+                if ($('#number1').val() === $('#number2').val() && $('#number2').val() === $('#number3').val()) {
+                    alert("Você venceu!");
+                } else {
+                    alert("Você perdeu! Tente novamente.");
+                }
+                });
+                
+            });
+            var contador = 1;
+            function pressButton() {
+                var number1 = document.getElementById("number1");
+                var number2 = document.getElementById("number2");
+                var number3 = document.getElementById("number3");
+
+                var randomNumber = parseInt(Math.random() * 10);
+
+                var enabled = true;
+                setInterval(() => {
+                    if (!enabled) {
+                        return;
+                    }
+                    if (contador === 1) {
+                        number1.value = parseInt(Math.random() * 10);
+                    }
+                    if (contador === 2) {
+                        number2.value = parseInt(Math.random() * 10);
+                    }
+                    if (contador === 3) {
+                        number3.value = parseInt(Math.random() * 10);
+                    }
+                }, 50);
+
+                setTimeout(() => {
+                    if (contador === 1) {
+                        number1.value = randomNumber;
+                    }
+                    if (contador === 2) {
+                        number2.value = randomNumber;
+                    }
+                    if (contador === 3) {
+                        number3.value = randomNumber;
+
+                        // verificar se os tres numeros sao iguais
+                        
+                        // resetar o contador
+
+                        // lancar uma mensagem informando se o usuario venceu ou perdeu
+                    }
+                    contador += 1;
+                    enabled = false;
+                }, 2000);
+            }
+
+        </script>
+    </body

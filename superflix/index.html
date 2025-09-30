@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperFlix</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script >
+        $(document).ready(function(){
+            const url = "https://www.omdbapi.com/?apikey=e06f9ec0&s=marvel";
+            $.ajax({
+                url: url,
+                method: 'GET',
+                success: function(data){
+                    console.log(data);
+                    const indice = Math.floor(Math.random() * data.Search.length);
+                    const filme = data.Search[indice];
+
+                    const poster = filme.Poster;
+                    // const titulo = filme.Title;
+                    // const ano = filme.Year;
+
+                    $('.poster').empty(); 
+
+                    $('.poster').append(
+                        `<div class='card-movie'>
+                            <img src='${poster}' alt='Capa do filme'/>
+                        </div>`
+                    );
+
+                    var list = $('.list-filmes');
+                    list.empty();
+                    data.Search.forEach(filme => {
+                        $.ajax({
+                            url: filme.Poster,
+                            method: 'GET',
+
+                            success: function(){
+                                    list.append(
+                                        `<li>
+                                            <a href="info.html?id=${filme.imdbID}"><img src='${filme.Poster}' alt='Capa do filme'/>
+                                        </li>`
+                                    );
+                            },
+                        })
+                        
+                    });
+                }
+            })
+        })
+    </script>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body{
+            background: #000000;
+        }
+        div.container{
+            
+            width: 100%;
+            margin: auto;
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            border: solid 2px red;
+        }
+        div.container div.poster{
+            object-fit: contain;
+        }
+        div.container div.poster img{
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+        }
+        div.container div.filmes ul{
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+        div.container div.filmes ul li{
+            border: red 2px solid;
+        }
+        div.container div.filmes ul li img{
+            width: 200px;
+            height: 220px;
+            border-radius: 10px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="poster">
+
+        </div>
+        <div class="filmes">
+            <ul class="list-filmes">
+
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
